@@ -1,13 +1,26 @@
 import { Moon, Sun, TreePine } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useAppearance } from "@/lib/appearance";
+import { readPreference, useAppearance } from "@/lib/appearance";
 import ChristmasConfetti from "./ChristmasConfetti";
 
 const confettiDurationMs = 8000;
+const welcomeKey = "mpc_christmas_welcome_seen";
+let visitedThisPageLoad = false;
+
+function allowsConfetti() {
+  return window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+}
 
 export default function AppearanceControls() {
   const { theme, christmasEnabled, toggleTheme, toggleChristmas } = useAppearance();
-  const [showConfetti, setShowConfetti] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(() =>
+    christmasEnabled && !visitedThisPageLoad && readPreference(welcomeKey) === null && allowsConfetti()
+  );
+
+  useEffect(() => {
+    visitedThisPageLoad = true;
+    try { localStorage.setItem(welcomeKey, "true"); } catch { /* Remember this visit in memory. */ }
+  }, []);
 
   useEffect(() => {
     if (!showConfetti) return;
@@ -16,7 +29,7 @@ export default function AppearanceControls() {
   }, [showConfetti]);
 
   function handleChristmasClick() {
-    setShowConfetti(!christmasEnabled && window.matchMedia("(prefers-reduced-motion: no-preference)").matches);
+    setShowConfetti(!christmasEnabled && allowsConfetti());
     toggleChristmas();
   }
 
