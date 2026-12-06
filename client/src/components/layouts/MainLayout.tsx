@@ -3,6 +3,7 @@ import TopBar from "./TopBar";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import Lenis from "@studio-freight/lenis";
+import { setSmoothScroller } from "@/lib/smoothScroll";
 import { ScrollToTop } from "../common/ScrollToTop";
 
 interface MainLayoutProps {
@@ -12,6 +13,7 @@ interface MainLayoutProps {
 const MainLayout = ({ children }: MainLayoutProps) => {
   useEffect(() => {
     const lenis = new Lenis();
+    setSmoothScroller(lenis);
 
     function raf(time: number) {
       lenis.raf(time);
@@ -28,6 +30,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
 
     return () => {
       window.removeEventListener("scroll", onScroll);
+      setSmoothScroller(null);
       lenis.destroy();
     };
   }, []);

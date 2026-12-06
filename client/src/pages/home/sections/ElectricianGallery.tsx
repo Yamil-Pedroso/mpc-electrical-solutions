@@ -334,7 +334,7 @@ export default function ElectricianGallery({
   };
 
   return (
-    <section id="gallery" className="bg-white px-0 py-16 sm:py-20">
+    <section id="gallery" tabIndex={-1} aria-label="Project gallery" className="scroll-mt-28 bg-white px-0 py-16 sm:py-20">
       <div className="mx-auto w-full max-w-400">
         <motion.div
           className="mb-10 px-4 sm:px-6 lg:px-8"

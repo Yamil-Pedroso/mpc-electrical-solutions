@@ -19,7 +19,7 @@ function Home() {
         description="Professional electrical services in Toronto. Reliable installations, repairs, maintenance, and emergency support for residential and commercial clients."
         canonical="https://www.mpcelectricalsolutions.com/"
         keywords="Toronto electrician, electrical services Toronto, emergency electrician Toronto, residential electrician Toronto, commercial electrician Toronto"
-        ogImage="https://www.mpcelectricalsolutions.com/og-image.jpg"
+        ogImage="https://www.mpcelectricalsolutions.com/og-image.webp"
       />
       <LocalBusinessSchema />
       <ServiceAssistantBubble />

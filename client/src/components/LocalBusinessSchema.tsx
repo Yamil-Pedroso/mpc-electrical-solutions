@@ -6,7 +6,7 @@ export default function LocalBusinessSchema() {
     "@type": "Electrician",
     name: "MPC Electrical Solutions",
     url: "https://www.mpcelectricalsolutions.com/",
-    image: "https://www.mpcelectricalsolutions.com/og-image.jpg",
+    image: "https://www.mpcelectricalsolutions.com/og-image.webp",
     logo: "https://www.mpcelectricalsolutions.com/logo.png",
     telephone: "+1-647-460-0292",
     priceRange: "$$",
