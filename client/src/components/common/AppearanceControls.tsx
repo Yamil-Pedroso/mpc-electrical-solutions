@@ -1,8 +1,24 @@
 import { Moon, Sun, TreePine } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useAppearance } from "@/lib/appearance";
+import ChristmasConfetti from "./ChristmasConfetti";
+
+const confettiDurationMs = 8000;
 
 export default function AppearanceControls() {
   const { theme, christmasEnabled, toggleTheme, toggleChristmas } = useAppearance();
+  const [showConfetti, setShowConfetti] = useState(false);
+
+  useEffect(() => {
+    if (!showConfetti) return;
+    const timer = window.setTimeout(() => setShowConfetti(false), confettiDurationMs);
+    return () => window.clearTimeout(timer);
+  }, [showConfetti]);
+
+  function handleChristmasClick() {
+    setShowConfetti(!christmasEnabled && window.matchMedia("(prefers-reduced-motion: no-preference)").matches);
+    toggleChristmas();
+  }
 
   return (
     <div
@@ -16,12 +32,13 @@ export default function AppearanceControls() {
         aria-label="Christmas decorations"
         aria-pressed={christmasEnabled}
         title={christmasEnabled ? "Hide Christmas garland" : "Show Christmas garland"}
-        onClick={toggleChristmas}
+        onClick={handleChristmasClick}
         className={`relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#da1f27] ${christmasEnabled ? "bg-[#174b3c] text-[#f5d992]" : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300"}`}
       >
         <TreePine size={23} strokeWidth={1.6} aria-hidden="true" />
         {christmasEnabled && <span aria-hidden="true" className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-[#ef5350]" />}
       </button>
+      {showConfetti && christmasEnabled && <ChristmasConfetti durationMs={confettiDurationMs} />}
       <span aria-hidden="true" className="h-6 w-px bg-slate-200 dark:bg-slate-600" />
       <button
         type="button"
