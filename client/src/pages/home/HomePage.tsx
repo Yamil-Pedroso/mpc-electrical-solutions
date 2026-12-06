@@ -7,12 +7,14 @@ import ContactSection from "./sections/ContactSection";
 import TrustedAssociations from "./sections/TrustAssociations";
 import InfoTicker from "./sections/InfoTicker";
 import Testimonial from "./sections/Testimonial";
+import ChristmasGarland from "@/components/common/ChristmasGarland";
 
 const HomePage = () => {
   return (
     <>
       <Hero />
       <InfoTicker />
+      <ChristmasGarland />
       <Services />
       <ElectricianGallery />
       <EmergencyCTA />

@@ -7,7 +7,7 @@ const WelcomeToast = () => {
     const timer = setTimeout(() => {
       const id = toast.custom(
         () => (
-          <div className="relative flex justify-center w-[92vw] max-w-140 flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:p-5 sm:text-left">
+          <div className="relative flex justify-center w-[92vw] max-w-140 flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-white dark:border-white/12 dark:bg-[#132238] p-4 text-center shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:p-5 sm:text-left">
             {/* Close button */}
             <button
               onClick={() => toast.dismiss(id)}
@@ -26,11 +26,11 @@ const WelcomeToast = () => {
             </div>
 
             <div className="min-w-0 flex-1">
-              <h3 className="text-sm font-bold leading-tight text-slate-900 sm:text-base md:text-lg">
+              <h3 className="text-sm font-bold leading-tight text-slate-900 dark:text-slate-100 sm:text-base md:text-lg">
                 Welcome to MPC Electrical Solutions
               </h3>
 
-              <p className="mt-1 text-xs leading-5 text-slate-600 sm:text-sm sm:leading-6 md:text-[15px]">
+              <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300 sm:text-sm sm:leading-6 md:text-[15px]">
                 We are ready to help you with safe, reliable, and professional
                 electrical services.
               </p>

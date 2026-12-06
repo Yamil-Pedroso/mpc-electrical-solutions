@@ -1,10 +1,36 @@
-@import url("https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap");
 
 @import "tailwindcss";
 
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) { @slot; }
+  }
+}
+
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
 body {
-  @apply bg-gray-100;
+  @apply bg-gray-100 text-slate-900 dark:bg-[#0b1424] dark:text-slate-100;
   font-family: "Titillium Web", sans-serif;
+}
+
+@keyframes garland-glow {
+  0%, 18%, 100% { opacity: 0; }
+  38%, 60% { opacity: 1; }
+  80% { opacity: 0; }
+}
+
+.christmas-caption {
+  font-family: "Mountains of Christmas", "Brush Script MT", cursive;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garland-light { animation: garland-glow 3.6s ease-in-out infinite; }
 }
 
 @keyframes tickerScroll {

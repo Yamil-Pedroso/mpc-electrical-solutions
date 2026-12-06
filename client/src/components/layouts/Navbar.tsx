@@ -157,7 +157,7 @@ const Navbar = () => {
               key={item.targetId}
               href={`#${item.targetId}`}
               onClick={(e) => handleScroll(e, item.targetId)}
-              className="font-bold text-black transition hover:text-[#d90f1b]"
+              className="font-bold text-black dark:text-slate-100 transition hover:text-[#d90f1b] dark:hover:text-rose-400"
             >
               {item.label}
             </a>
@@ -174,13 +174,13 @@ const Navbar = () => {
               animate="rest"
               whileHover="hover"
             >
-              <span className="mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#ffffff]">
+              <span className="mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#ffffff] dark:bg-[#132238]">
                 <motion.span
                   className="inline-block"
                   variants={phoneIconVariants}
                   style={{ originX: 0.5, originY: 0.5 }}
                 >
-                  <BsFillTelephoneFill className="text-[#d90f1b]" />
+                  <BsFillTelephoneFill className="text-[#d90f1b] dark:text-rose-400" />
                 </motion.span>
               </span>
               <p>Call now</p>
@@ -200,13 +200,13 @@ const Navbar = () => {
               animate="rest"
               whileHover="hover"
             >
-              <span className="mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#ffffff]">
+              <span className="mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#ffffff] dark:bg-[#132238]">
                 <motion.span
                   className="inline-block"
                   variants={phoneIconVariants}
                   style={{ originX: 0.5, originY: 0.5 }}
                 >
-                  <BsFillTelephoneFill className="text-[#d90f1b]" />
+                  <BsFillTelephoneFill className="text-[#d90f1b] dark:text-rose-400" />
                 </motion.span>
               </span>
               <p>Call now</p>
@@ -215,7 +215,7 @@ const Navbar = () => {
           <button
             onClick={() => setOpen(true)}
             aria-label="Open menu"
-            className="text-2xl text-[#051a37]"
+            className="text-2xl text-[#051a37] dark:text-slate-100"
           >
             <FiMenu />
           </button>
@@ -279,13 +279,13 @@ const Navbar = () => {
                   animate="rest"
                   whileHover="hover"
                 >
-                  <span className="mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#ffffff]">
+                  <span className="mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#ffffff] dark:bg-[#132238]">
                     <motion.span
                       className="inline-block"
                       variants={phoneIconVariants}
                       style={{ originX: 0.5, originY: 0.5 }}
                     >
-                      <BsFillTelephoneFill className="text-[#d90f1b]" />
+                      <BsFillTelephoneFill className="text-[#d90f1b] dark:text-rose-400" />
                     </motion.span>
                   </span>
                   <p>Call now</p>
@@ -299,7 +299,7 @@ const Navbar = () => {
               transition={{ delay: 0.25, duration: 0.45 }}
               className="mx-auto mt-10 w-full max-w-md px-6 pb-10"
             >
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-md">
+              <div className="rounded-3xl border border-white/10 bg-white/5 dark:bg-[#132238]/5 p-5 backdrop-blur-md">
                 <p className="mb-5 text-xs font-semibold tracking-[0.24em] text-white/45 uppercase">
                   Contact information
                 </p>
@@ -307,9 +307,9 @@ const Navbar = () => {
                 <div className="space-y-4">
                   <a
                     href="mailto:mpcelectricalsolutions@gmail.com"
-                    className="flex items-start gap-3 rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-white/85 transition hover:border-white/15 hover:bg-white/8"
+                    className="flex items-start gap-3 rounded-2xl border border-white/8 bg-white/5 dark:bg-[#132238]/5 px-4 py-3 text-white/85 transition hover:border-white/15 hover:bg-white/8 dark:hover:bg-[#132238]/8"
                   >
-                    <span className="mt-0.5 text-[#da1f27]">
+                    <span className="mt-0.5 text-[#da1f27] dark:text-rose-400">
                       <FiMail />
                     </span>
                     <div>
@@ -324,9 +324,9 @@ const Navbar = () => {
 
                   <a
                     href="tel:+16474600292"
-                    className="flex items-start gap-3 rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-white/85 transition hover:border-white/15 hover:bg-white/8"
+                    className="flex items-start gap-3 rounded-2xl border border-white/8 bg-white/5 dark:bg-[#132238]/5 px-4 py-3 text-white/85 transition hover:border-white/15 hover:bg-white/8 dark:hover:bg-[#132238]/8"
                   >
-                    <span className="mt-0.5 text-[#da1f27]">
+                    <span className="mt-0.5 text-[#da1f27] dark:text-rose-400">
                       <FiPhone />
                     </span>
                     <div>
@@ -337,8 +337,8 @@ const Navbar = () => {
                     </div>
                   </a>
 
-                  <div className="flex items-start gap-3 rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-white/85">
-                    <span className="mt-0.5 text-[#da1f27]">
+                  <div className="flex items-start gap-3 rounded-2xl border border-white/8 bg-white/5 dark:bg-[#132238]/5 px-4 py-3 text-white/85">
+                    <span className="mt-0.5 text-[#da1f27] dark:text-rose-400">
                       <FiMapPin />
                     </span>
                     <div>
@@ -360,7 +360,7 @@ const Navbar = () => {
                       <a
                         href="#"
                         aria-label="Pending social link"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/75 transition duration-300 hover:border-[#da1f27]/30 hover:bg-[#da1f27] hover:text-white"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 dark:bg-[#132238]/5 text-white/75 transition duration-300 hover:border-[#da1f27]/30 hover:bg-[#da1f27] hover:text-white"
                       >
                         ?
                       </a>
@@ -370,7 +370,7 @@ const Navbar = () => {
                       <a
                         href="#"
                         aria-label="Pending social link"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/75 transition duration-300 hover:border-[#da1f27]/30 hover:bg-[#da1f27] hover:text-white"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 dark:bg-[#132238]/5 text-white/75 transition duration-300 hover:border-[#da1f27]/30 hover:bg-[#da1f27] hover:text-white"
                       >
                         ?
                       </a>
@@ -389,7 +389,7 @@ const Navbar = () => {
     <>
       <header
         ref={headerRef}
-        className="overflow-hidden border-b border-[#051a37] bg-[#ffffff]"
+        className="overflow-hidden border-b border-[#051a37] dark:border-white/12 bg-[#ffffff] dark:bg-[#132238]"
       >
         {navbarContent}
       </header>
@@ -397,7 +397,7 @@ const Navbar = () => {
       <AnimatePresence>
         {showStickyNav && (
           <motion.header
-            className="fixed left-0 right-0 top-0 z-50 overflow-hidden border-b border-[#051a37] bg-[#ffffff]/95 shadow-[0_10px_35px_rgba(5,26,55,0.08)] backdrop-blur-md"
+            className="fixed left-0 right-0 top-0 z-50 overflow-hidden border-b border-[#051a37] dark:border-white/12 bg-[#ffffff]/95 dark:bg-[#132238]/95 shadow-[0_10px_35px_rgba(5,26,55,0.08)] backdrop-blur-md"
             variants={stickyNavbarVariants}
             initial="hidden"
             animate="visible"

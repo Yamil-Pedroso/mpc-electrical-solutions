@@ -136,7 +136,7 @@ function GalleryModal({
                   </p>
                 </div>
 
-                <p className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md sm:px-4 sm:py-2 sm:text-sm">
+                <p className="rounded-full border border-white/20 bg-white/10 dark:bg-[#132238]/10 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md sm:px-4 sm:py-2 sm:text-sm">
                   {currentIndex + 1} / {total}
                 </p>
               </motion.div>
@@ -305,7 +305,7 @@ export default function ElectricianGallery({
   };
 
   const getCardOuterClasses = () => {
-    return "group relative overflow-hidden bg-white text-left transition duration-300";
+    return "group relative overflow-hidden bg-white dark:bg-[#132238] text-left transition duration-300";
   };
 
   const getCardPadding = () => {
@@ -334,7 +334,7 @@ export default function ElectricianGallery({
   };
 
   return (
-    <section id="gallery" tabIndex={-1} aria-label="Project gallery" className="scroll-mt-28 bg-white px-0 py-16 sm:py-20">
+    <section id="gallery" tabIndex={-1} aria-label="Project gallery" className="scroll-mt-28 bg-white dark:bg-[#101c2e] px-0 py-16 sm:py-20">
       <div className="mx-auto w-full max-w-400">
         <motion.div
           className="mb-10 px-4 sm:px-6 lg:px-8"
@@ -345,13 +345,13 @@ export default function ElectricianGallery({
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <span className="inline-flex rounded-full bg-[#da1f27]/10 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-[#da1f27] uppercase">
+              <span className="inline-flex rounded-full bg-[#da1f27]/10 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-[#da1f27] dark:text-rose-400 uppercase">
                 Gallery
               </span>
-              {/*<h2 className="mt-4 text-4xl font-bold tracking-tight text-[#051a37] sm:text-5xl">
+              {/*<h2 className="mt-4 text-4xl font-bold tracking-tight text-[#051a37] dark:text-slate-100 sm:text-5xl">
                 Real electrical projects, clearly showcased.
               </h2>*/}
-              <p className="mt-4 text-base leading-7 text-[#051a37]/75">
+              <p className="mt-4 text-base leading-7 text-[#051a37]/75 dark:text-slate-300">
                 Explore our gallery of residential electrical work, showcasing
                 our commitment to quality and professionalism in every project
                 we undertake.
@@ -372,7 +372,7 @@ export default function ElectricianGallery({
                     className={`flex h-12 w-12 items-center justify-center rounded-2xl border text-lg transition duration-300 ${
                       isActive
                         ? "border-[#da1f27] bg-[#da1f27] text-white shadow-[0_12px_28px_rgba(218,31,39,0.22)]"
-                        : "border-[#051a37]/10 bg-white text-[#051a37]/75 hover:border-[#da1f27]/35 hover:text-[#da1f27]"
+                        : "border-[#051a37]/10 dark:border-white/12 bg-white dark:bg-[#132238] text-[#051a37]/75 dark:text-slate-300 hover:border-[#da1f27]/35 hover:text-[#da1f27] dark:hover:text-rose-400"
                     }`}
                   >
                     {option.icon}

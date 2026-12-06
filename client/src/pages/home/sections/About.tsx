@@ -64,11 +64,11 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#f7f8fb] py-24 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-[#f7f8fb] dark:bg-[#0b1424] py-24 sm:py-28 lg:py-32"
     >
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-0 top-0 h-72 w-72  bg-[#da1f27]/8 blur-3xl" />
-        <div className="absolute bottom-0 right-0 h-80 w-80  bg-[#051a37]/8 blur-3xl" />
+        <div className="absolute bottom-0 right-0 h-80 w-80  bg-[#051a37]/8 dark:bg-white/5 blur-3xl" />
       </div>
 
       <Container>
@@ -98,7 +98,7 @@ const About = () => {
         >
           <motion.div variants={imageVariants} className="relative">
             <div className="absolute -left-4 -top-4 h-24 w-24 rounded-full border border-[#da1f27]/15 bg-[#da1f27]/8 blur-2xl sm:-left-6 sm:-top-6 sm:h-28 sm:w-28" />
-            <div className="absolute -bottom-5 -right-5 h-24 w-24  border border-[#051a37]/12 bg-[#051a37]/8 blur-2xl sm:-bottom-6 sm:-right-6 sm:h-32 sm:w-32" />
+            <div className="absolute -bottom-5 -right-5 h-24 w-24  border border-[#051a37]/12 dark:border-white/12 bg-[#051a37]/8 dark:bg-white/5 blur-2xl sm:-bottom-6 sm:-right-6 sm:h-32 sm:w-32" />
 
             <a
               href="#gallery"
@@ -117,7 +117,7 @@ const About = () => {
               }}
               onBlur={() => setShowTooltip(false)}
               onClick={goToGallery}
-              className="group relative block w-full cursor-pointer border border-[#051a37]/8 bg-white p-3 text-left shadow-[0_22px_70px_rgba(5,26,55,0.10)] transition-shadow duration-300 hover:shadow-[0_26px_80px_rgba(5,26,55,0.16)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#da1f27] active:shadow-sm sm:p-4"
+              className="group relative block w-full cursor-pointer border border-[#051a37]/8 dark:border-white/12 bg-white dark:bg-[#132238] p-3 text-left shadow-[0_22px_70px_rgba(5,26,55,0.10)] transition-shadow duration-300 hover:shadow-[0_26px_80px_rgba(5,26,55,0.16)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#da1f27] active:shadow-sm sm:p-4"
             >
               <div className="overflow-hidden ">
                 <img
@@ -144,17 +144,17 @@ const About = () => {
           </motion.div>
 
           <motion.div variants={itemVariants} className="max-w-2xl">
-            <span className="inline-flex rounded-full border border-[#da1f27]/15 bg-[#da1f27]/8 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-[#da1f27] uppercase">
+            <span className="inline-flex rounded-full border border-[#da1f27]/15 bg-[#da1f27]/8 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-[#da1f27] dark:text-rose-400 uppercase">
               About me
             </span>
 
-            <h2 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-[#051a37] sm:text-5xl lg:text-6xl">
+            <h2 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-[#051a37] dark:text-slate-100 sm:text-5xl lg:text-6xl">
               A trusted electrician
               <br />
               for your home
             </h2>
 
-            <p className="mt-6 text-base leading-8 text-[#051a37]/70 sm:text-lg">
+            <p className="mt-6 text-base leading-8 text-[#051a37]/70 dark:text-slate-300 sm:text-lg">
               I’m Michel Pedroso, a certified electrician with years of experience
               in residential and commercial electrical work. Through MPC
               Electrical Solutions, I help homeowners and businesses across
@@ -163,7 +163,7 @@ const About = () => {
             </p>
 
             <motion.p
-              className="mt-4 text-base leading-8 text-[#051a37]/70 sm:text-lg"
+              className="mt-4 text-base leading-8 text-[#051a37]/70 dark:text-slate-300 sm:text-lg"
               onViewportEnter={() => {
                 if (window.matchMedia("(hover: none)").matches) setShowProjects(true);
               }}
@@ -211,7 +211,7 @@ const About = () => {
                       delay: reduceMotion || !showProjects ? 0 : index * 0.14,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="block aspect-4/3 cursor-pointer overflow-hidden rounded-xl border-4 border-white bg-white shadow-[0_8px_24px_rgba(5,26,55,0.13)] transition-shadow hover:shadow-[0_10px_28px_rgba(5,26,55,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#da1f27]"
+                    className="block aspect-4/3 cursor-pointer overflow-hidden rounded-xl border-4 border-white bg-white dark:bg-[#132238] shadow-[0_8px_24px_rgba(5,26,55,0.13)] transition-shadow hover:shadow-[0_10px_28px_rgba(5,26,55,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#da1f27]"
                   >
                     <img
                       src={project.image}
@@ -226,30 +226,30 @@ const About = () => {
             </motion.div>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-              <div className=" border border-[#051a37]/8 bg-white px-5 py-4 shadow-[0_10px_30px_rgba(5,26,55,0.05)]">
-                <p className="text-xs font-semibold tracking-[0.18em] text-[#051a37]/45 uppercase">
+              <div className=" border border-[#051a37]/8 dark:border-white/12 bg-white dark:bg-[#132238] px-5 py-4 shadow-[0_10px_30px_rgba(5,26,55,0.05)]">
+                <p className="text-xs font-semibold tracking-[0.18em] text-[#051a37]/45 dark:text-slate-400 uppercase">
                   Quality
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#051a37]">
+                <p className="mt-1 text-sm font-semibold text-[#051a37] dark:text-slate-100">
                   Safe and reliable solutions
                 </p>
               </div>
 
-              <div className=" border border-[#051a37]/8 bg-white px-5 py-4 shadow-[0_10px_30px_rgba(5,26,55,0.05)]">
-                <p className="text-xs font-semibold tracking-[0.18em] text-[#051a37]/45 uppercase">
+              <div className=" border border-[#051a37]/8 dark:border-white/12 bg-white dark:bg-[#132238] px-5 py-4 shadow-[0_10px_30px_rgba(5,26,55,0.05)]">
+                <p className="text-xs font-semibold tracking-[0.18em] text-[#051a37]/45 dark:text-slate-400 uppercase">
                   Service
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#051a37]">
+                <p className="mt-1 text-sm font-semibold text-[#051a37] dark:text-slate-100">
                   Clear communication and care
                 </p>
               </div>
             </div>
 
-            <div className="mt-10 border-t border-[#051a37]/10 pt-6">
-              <p className="text-sm font-semibold text-[#051a37]">
+            <div className="mt-10 border-t border-[#051a37]/10 dark:border-white/12 pt-6">
+              <p className="text-sm font-semibold text-[#051a37] dark:text-slate-100">
                 MPC Electrical Solutions
               </p>
-              <p className="mt-1 text-sm text-[#051a37]/55">
+              <p className="mt-1 text-sm text-[#051a37]/55 dark:text-slate-400">
                 Licensed & Residential Electrician
               </p>
             </div>

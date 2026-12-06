@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
+import AppearanceProvider from "./components/common/AppearanceProvider";
 import { RuntimeLoader } from "@rive-app/react-webgl2";
 import riveWasmUrl from "@rive-app/webgl2/rive.wasm?url";
 import riveFallbackWasmUrl from "@rive-app/webgl2/rive_fallback.wasm?url";
@@ -35,7 +36,9 @@ if (!rootElement.innerHTML) {
     <StrictMode>
       <QueryClientProvider client={queryClient}>
         <HelmetProvider>
-          <RouterProvider router={router} />
+          <AppearanceProvider>
+            <RouterProvider router={router} />
+          </AppearanceProvider>
         </HelmetProvider>
       </QueryClientProvider>
     </StrictMode>,

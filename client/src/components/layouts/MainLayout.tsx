@@ -5,6 +5,7 @@ import Footer from "./Footer";
 import Lenis from "@studio-freight/lenis";
 import { setSmoothScroller } from "@/lib/smoothScroll";
 import { ScrollToTop } from "../common/ScrollToTop";
+import AppearanceControls from "../common/AppearanceControls";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -43,6 +44,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
       <main>{children}</main>
       <Footer />
       <ScrollToTop />
+      <AppearanceControls />
     </div>
   );
 };
